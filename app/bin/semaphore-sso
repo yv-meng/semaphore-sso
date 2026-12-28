@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/local/semaphore-sso/bin/gateway_server.py --app semaphore-sso --adapter semaphore
