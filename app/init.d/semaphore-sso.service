@@ -1,0 +1,22 @@
+[Unit]
+Description=Semaphore Ansible Hub
+After=network.target
+
+[Service]
+Type=simple
+User=semaphore-sso
+Group=semaphore-sso
+ExecStart=/usr/local/semaphore-sso/bin/semaphore-sso
+Environment=DATA_DIR=/usr/local/semaphore-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/semaphore-sso/data /usr/local/semaphore-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
